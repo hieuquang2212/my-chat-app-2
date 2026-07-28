@@ -13,6 +13,7 @@ import { Provider as ReduxProvider } from "react-redux";
 import { store } from "./store";
 import { ConversationPage } from "./pages/conversations/ConversationPage";
 import { ConversationPageGuard } from "./guards/ConversationPageGuard";
+import { ConversationChannelPage } from "./pages/conversations/ConversationChannelPage";
 
 type Props = {
   user?: User;
@@ -51,7 +52,9 @@ function App() {
           <Route path="conversations" element={<ConversationPage />}>
             <Route
               path=":id"
-              element={<ConversationPageGuard children={<div>Abcyx</div>} />}
+              element={<ConversationPageGuard children={
+                <ConversationChannelPage/>
+              } />}
             />
           </Route>
         </Route>

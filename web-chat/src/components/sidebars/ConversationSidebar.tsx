@@ -6,6 +6,8 @@ import { ConversationSidebarItem } from "../conversations/ConversationSidebarIte
 import { ConversationTab } from "../conversations/ConversationTab"
 import { useSelector } from "react-redux";
 import { CreateConversationModal } from "../modals/CreateConversationModal";
+import { ChatAdd } from "akar-icons";
+import { AiOutlineUsergroupAdd } from "react-icons/ai";
 
 export const ConversationSidebar = () => {
     const [showModal, setShowModal] = useState(false);
@@ -21,6 +23,19 @@ export const ConversationSidebar = () => {
             <SidebarStyle>
                 <SidebarHeader>
                     <ConversationSearchbar placeholder="Search for Conversations" />
+                    {
+                        conversationType === 'private' ?
+                            <ChatAdd
+                                size={30}
+                                cursor="pointer"
+                                onClick={() => setShowModal(true)}
+                            /> :
+                            <AiOutlineUsergroupAdd
+                                size={30}
+                                cursor="pointer"
+                                onClick={() => setShowModal(true)}
+                            />
+                    }
                 </SidebarHeader>
                 <ConversationTab />
                 <ScrollableContainer>

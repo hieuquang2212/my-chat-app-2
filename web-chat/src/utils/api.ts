@@ -1,5 +1,5 @@
 import axios, { type AxiosRequestConfig } from 'axios';
-import { type Conversation, type CreateConversationParams, type CreateUserParams, type FetchMessagePayload, type User, type UserCredentialsParams } from './types';
+import { type EditMessagePayload, type DeleteMessageParams, type Conversation, type CreateConversationParams, type CreateUserParams, type FetchMessagePayload, type User, type UserCredentialsParams, type DeleteMessageResponse, type MessageType } from './types';
 
 const API_URL = import.meta.env.VITE_APP_URL;
 
@@ -29,5 +29,18 @@ export const getConversationById = (id: number) =>
 export const getConversationMessages = (conversationId: number) =>
 	axiosClient.get<FetchMessagePayload>(
 		`/conversations/${conversationId}/messages`,
+		config
+	);
+
+export const deleteMessage = ({ id, messageId}: DeleteMessageParams) => 
+	axiosClient.delete<DeleteMessageResponse>(
+		`/conversations/${id}/messages/${messageId}`,
+		config
+	);
+
+export const editMessage = ({ content, id, messageId }: EditMessagePayload) => 
+	axiosClient.patch<MessageType>(
+		`/conversations/${id}/messages/${messageId}`,
+		{ content },
 		config
 	);

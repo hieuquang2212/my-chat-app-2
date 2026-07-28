@@ -7,7 +7,7 @@ import { UserAlreadyExists } from "../exceptions/UserAlreadyExists";
 export class UsersController {
     constructor(
         @Inject(Services.USERS) private readonly userService: IUserService
-    ) {}
+    ) { }
 
     @Get('check')
     async checkUsername(@Query('username') username: string) {
@@ -16,4 +16,13 @@ export class UsersController {
         if (user) throw new UserAlreadyExists();
         return HttpStatus.OK;
     }
+
+    @Get('search')
+    searchUsers(@Query('query') query: string) {
+        console.log(query);
+        if (!query)
+            throw new HttpException('Provide a valid query', HttpStatus.BAD_REQUEST);
+        return this.userService.searchUsers(query);
+    }
+
 }

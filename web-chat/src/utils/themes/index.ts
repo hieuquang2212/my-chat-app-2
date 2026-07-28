@@ -70,7 +70,7 @@ export const DarkTheme: Theme = {
     color: '#fff',
   },
   conversationSidebar: {
-    backgroundColor: '#111',
+    backgroundColor: '#fff',
     color: '#fff',
     conversationItem: {
       selected: '#1a1a1a',

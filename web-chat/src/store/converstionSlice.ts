@@ -1,6 +1,7 @@
+import type { RootState } from ".";
 import { getConversations, postNewConversation } from "../utils/api";
 import type { Conversation, CreateConversationParams } from "../utils/types";
-import { createSlice, type PayloadAction, createAsyncThunk } from '@reduxjs/toolkit';
+import { createSlice, type PayloadAction, createAsyncThunk, createSelector } from '@reduxjs/toolkit';
 
 interface ConversationState {
     conversations: Conversation[];
@@ -44,7 +45,15 @@ export const conversationSlice = createSlice({
             state.conversations.unshift(action.payload.data);
         })
     }
-})
+});
+
+const selectConversations = (state: RootState) => state.conversation.conversations;
+const selectConversationId = (state: RootState, id: number) => id;
+
+export const selectConversationById = createSelector(
+    [selectConversations, selectConversationId],
+    (conversations, conversationId) => conversations.find((c) => c.id === conversationId)
+);
 
 export const { addConversation } = conversationSlice.actions;
 export default conversationSlice.reducer;

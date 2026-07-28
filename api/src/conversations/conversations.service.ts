@@ -48,11 +48,11 @@ export class ConversationsService implements IConversationService {
             throw new CreateConversationException(
                 'Cannot create Conversation with yourself',
             );
-        const isFriends = await this.friendsService.isFriends(
-            creator.id,
-            recipient.id,
-        );
-        if (!isFriends) throw new FriendNotFoundException();
+        // const isFriends = await this.friendsService.isFriends(
+        //     creator.id,
+        //     recipient.id,
+        // );
+        // if (!isFriends) throw new FriendNotFoundException();
         const exists = await this.isCreated(creator.id, recipient.id);
         if (exists) throw new ConversationExistsException();
         const newConversation = this.conversationRepository.create({

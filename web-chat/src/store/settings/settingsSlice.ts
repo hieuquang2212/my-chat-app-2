@@ -6,7 +6,7 @@ export interface SettingState {
 }
 
 const initialState: SettingState = {
-    theme: 'dark'
+    theme: 'light'
 }
 
 export const settingsSlice = createSlice({
